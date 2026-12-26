@@ -1,0 +1,333 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<title>Famiglia Cella Albricci</title>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<meta name="referrer" content="no-referrer">
+<meta name="theme-color" content="#c5301c">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Famiglia">
+<link rel="apple-touch-icon" href="icona-180.png">
+<link rel="icon" type="image/png" href="icona-192.png">
+<script>if(!/iphone|ipad|ipod/i.test(navigator.userAgent)){const l=document.createElement('link');l.rel='manifest';l.href='manifest.webmanifest';document.head.append(l)}</script>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Rubik:wght@400;500;700&display=swap">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#1b1512);--ink:light-dark(#2a1a14,#f8ece4);--soft:light-dark(#6d574d,#c4aea2);--line:light-dark(#eaddd5,#40332c);--red:light-dark(#c5301c,#a92a19);--blue:light-dark(#17508f,#154578);--sun:#ffcb3d}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+[hidden]{display:none!important}
+html,body{height:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.45 Rubik,system-ui,sans-serif;overflow-x:clip;display:flex;flex-direction:column}
+button,input{font:inherit;color:inherit}
+button{cursor:pointer;border:0;background:none;min-height:44px}
+:focus-visible{outline:3px solid var(--sun);outline-offset:2px}
+h1,h2{margin:0;line-height:1.08;font-weight:700;text-wrap:balance}
+p{margin:0}
+.wrap{width:100%;max-width:760px;margin-inline:auto;padding-inline:18px}
+.solid{background:var(--sun);color:#2a1a14;font-weight:700;border-radius:12px;padding:0 20px;min-height:50px;flex:none}
+.field{width:100%;height:50px;border-radius:12px;border:2px solid var(--line);background:var(--bg);color:var(--ink);padding:0 14px}
+.face{display:inline-grid;place-items:center;flex:none;width:36px;height:36px;border-radius:50%;color:#fff;font-weight:700;font-size:16px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+.top{display:flex;align-items:center;gap:12px;padding-block:12px}
+.top h1{font-size:22px;flex:1}
+#me{display:flex;align-items:center;gap:8px;padding:4px;border-radius:24px}
+#msg{background:var(--sun);color:#2a1a14}
+#msg p{padding-block:12px}
+</style>
+<header id="top"><div class="wrap top"><h1>Famiglia Cella Albricci</h1><button id="me" hidden aria-label="Il mio profilo"></button></div></header>
+<div id="msg" role="status" hidden><p class="wrap"></p></div>
+<p id="wait" class="wrap" style="padding-block:24px">Apro le liste di famiglia…</p>
+
+<style>
+#join{flex:1;background:var(--red);color:#fff;padding-block:clamp(28px,7vh,72px)}
+#join form{display:grid;gap:18px;max-width:460px;margin:0 auto;padding-inline:18px}
+#join h2{font-size:38px}
+#join label,#join legend{font-weight:500;padding:0;margin-bottom:8px;display:block}
+#join fieldset{border:0;padding:0;margin:0}
+#cols{display:flex;flex-wrap:wrap;gap:10px}
+#cols label{margin:0;position:relative;width:48px;height:48px;border-radius:50%;border:3px solid #fff;cursor:pointer}
+#cols input{position:absolute;inset:0;width:100%;height:100%;margin:0;opacity:0;cursor:pointer}
+#cols label:has(:checked){box-shadow:0 0 0 4px var(--sun)}
+#cols label:has(:focus-visible){outline:3px solid #fff;outline-offset:5px}
+.row{display:flex;gap:10px;flex-wrap:wrap}
+.ghost{border:2px solid #fff;border-radius:12px;padding:0 18px;color:#fff}
+</style>
+<section id="join" hidden>
+  <form id="joinf">
+    <h2 id="joint">Registrati</h2>
+    <p id="joinp">Il nome comparirà accanto a ciò che aggiungi. Potrai entrare appena l’amministratore accetta la tua richiesta.</p>
+    <div><label for="nome">Il tuo nome</label><input class="field" id="nome" maxlength="30" autocomplete="username" autocapitalize="words" required></div>
+    <div><label for="password">Password</label><input class="field" id="password" type="password" maxlength="100" required><p id="pwh" style="margin-top:6px">Almeno 8 caratteri, diversa da quelle che usi altrove.</p></div>
+    <fieldset id="colw"><legend>Il tuo colore</legend><div id="cols"></div></fieldset>
+    <div class="row"><button class="solid" id="joinb">Entra</button><button type="button" class="ghost" id="swap"></button></div>
+  </form>
+</section>
+
+<style>
+#home{flex:1;display:flex;flex-direction:column}
+.menus{flex:1;display:grid;grid-template-rows:1fr 1fr}
+.menu{display:grid;grid-template-columns:minmax(0,1fr) minmax(110px,34%);align-items:center;gap:12px;text-align:left;color:#fff;padding:22px max(18px,calc(50% - 362px));min-height:220px}
+.menu:focus-visible{outline-offset:-6px}
+.menu.r{background:var(--red)}.menu.b{background:var(--blue)}
+.menu h2{font-size:clamp(32px,8vw,46px)}
+.menu span{display:block;margin-top:10px}
+.menu .n{font-weight:700;color:var(--sun);font-size:19px}
+.menu .pre{margin-top:2px;overflow:hidden;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow-wrap:anywhere}
+.menu svg{width:100%;max-height:190px}
+#fam{display:flex;flex-wrap:wrap;gap:8px 16px;padding-block:16px}
+#fam>span{display:flex;align-items:center;gap:8px}#fam .face{width:30px;height:30px;font-size:14px}
+</style>
+<main id="home" hidden>
+  <button id="req" hidden></button>
+  <div class="menus">
+    <button class="menu r" data-go="spesa"><div><h2>La mia spesa</h2><span class="n"></span><span class="pre"></span></div>
+      <svg viewBox="0 0 150 170" aria-hidden="true"><path d="M92 74 116 8q6-9 14-4t3 15L112 80z" fill="#e9a64c"/><path d="M118 22l12 6M111 40l12 6M104 58l12 6" stroke="#a8641f" stroke-width="4" stroke-linecap="round"/><path d="M40 78Q22 40 46 22q2 20 10 28 0-26 20-36 2 24-4 38 10-10 20-8-4 24-22 36z" fill="#5c9b3b"/><path d="M52 78q-6-22-2-34M66 78q2-24 6-38" stroke="#336b22" stroke-width="3" fill="none"/><circle cx="34" cy="74" r="17" fill="#ffcb3d"/><path d="M12 72h126l-8 92q-1 6-7 6H27q-6 0-7-6z" fill="#fff1dc"/><path d="M104 72h34l-8 92q-1 6-7 6h-23z" fill="#e8cda6"/><path d="M50 92q0 34 25 34t25-34" fill="none" stroke="#c5301c" stroke-width="6" stroke-linecap="round"/></svg></button>
+    <button class="menu b" data-go="manutenzioni"><div><h2>Manutenzioni</h2><span class="n"></span><span class="pre"></span></div>
+      <svg viewBox="0 0 170 150" aria-hidden="true"><path d="M44 76 34 26a17 17 0 1 1 25-8l-9-4-8 6 2 9 9 3 5-4 6 48z" fill="#d5dee6"/><path d="M104 76l8-50h12l-6 50z" fill="#e9a64c"/><path d="M92 12h36q16 0 20 16-12-5-22-3H92z" fill="#aebcc8"/><path d="M58 74V60q0-8 8-8h38q8 0 8 8v14h-9V61H67v13z" fill="#2a1a14"/><rect x="8" y="72" width="154" height="74" rx="8" fill="#ffcb3d"/><path d="M118 72h36q8 0 8 8v58q0 8-8 8h-36z" fill="#e3a51c"/><path d="M8 98h154" stroke="#2a1a14" stroke-width="5"/><rect x="72" y="88" width="26" height="22" rx="4" fill="#fff"/><rect x="80" y="96" width="10" height="7" rx="2" fill="#2a1a14"/></svg></button>
+  </div>
+  <div class="wrap" id="fam" aria-label="Familiari registrati"></div>
+</main>
+
+<style>
+#list{flex:1}
+.head{color:#fff;padding-block:10px 22px}
+#list.spesa .head{background:var(--red)}#list.manutenzioni .head{background:var(--blue)}
+.head h2{font-size:36px;margin:4px 0 16px}
+#back{padding:0 10px 0 0;font-weight:500}
+#add{display:flex;gap:10px}
+#add .field{border-color:#fff}
+#list ul{list-style:none;margin:0;padding:0}
+#list li{display:flex;align-items:center;gap:4px;border-bottom:1px solid var(--line);min-height:64px}
+.tick{width:48px;height:48px;display:grid;place-items:center;flex:none;margin-left:-10px}
+.tick i{width:26px;height:26px;border-radius:50%;border:3px solid var(--c);display:grid;place-items:center}
+.spesa{--c:light-dark(#c5301c,#ff8a72)}.manutenzioni{--c:light-dark(#17508f,#82b7f2)}
+.done .tick i{background:var(--c)}
+.done .tick i::after{content:"";width:6px;height:11px;border:solid var(--bg);border-width:0 3px 3px 0;transform:translateY(-2px) rotate(45deg)}
+.txt{flex:1;text-align:left;padding:9px 4px;overflow-wrap:anywhere}
+.txt b{font-weight:500;display:block}.txt small{font-size:14px;color:var(--soft)}
+.done .txt b{text-decoration:line-through;color:var(--soft)}
+.del{width:44px;flex:none;color:var(--soft);font-size:26px;line-height:1}
+.ed{flex:1;display:flex;gap:8px;padding-block:8px}.ed .solid{padding:0 14px}
+.sub{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-top:26px}
+.sub h3{margin:0;font-size:19px}.sub button{text-decoration:underline;color:var(--soft);text-underline-offset:3px}
+#empty{padding-block:34px;color:var(--soft)}
+#toast{position:fixed;inset:auto 16px 18px;max-width:440px;margin-inline:auto;background:var(--ink);color:var(--bg);border-radius:12px;padding:6px 8px 6px 18px;display:flex;align-items:center;gap:12px;min-height:56px}
+#toast span{flex:1;overflow-wrap:anywhere}#toast button{font-weight:700;padding:0 12px;text-decoration:underline;text-underline-offset:3px}
+</style>
+<main id="list" hidden>
+  <div class="head"><div class="wrap"><button id="back">‹ Tutti i menu</button><h2 id="lt"></h2>
+    <form id="add"><input class="field" id="nuovo" maxlength="200" autocomplete="off" autocapitalize="sentences" enterkeyhint="done"><button class="solid">Aggiungi</button></form></div></div>
+  <div class="wrap" style="padding-bottom:96px">
+    <p id="empty" hidden></p>
+    <ul id="open"></ul>
+    <div class="sub" id="dh" hidden><h3></h3><button id="clear">Svuota</button></div>
+    <ul id="closed"></ul>
+  </div>
+</main>
+<style>
+#req{background:var(--sun);color:#2a1a14;font-weight:700;padding:14px 18px;text-align:center;overflow-wrap:anywhere}
+#ppl{margin-bottom:28px}#ppl h3{font-size:19px;margin:22px 0 4px}#ppl ul{list-style:none;margin:0;padding:0}
+#ppl li{display:flex;flex-wrap:wrap;align-items:center;gap:8px 12px;min-height:64px;padding-block:8px;border-bottom:1px solid var(--line)}
+.pnm{flex:1 1 90px;font-weight:500;overflow-wrap:anywhere}.tag{color:var(--soft);font-size:15px}
+.lnk{text-decoration:underline;text-underline-offset:3px;color:var(--soft);padding:0 4px}
+#icona h2{font-size:34px;margin:8px 0 10px}#icona ol{margin:0 0 20px;padding-left:24px;display:grid;gap:12px}#icona h3{margin:20px 0 10px;font-size:19px}#icona .no{background:light-dark(#fff1dc,#3a2b20);border-radius:12px;padding:14px 16px;margin-bottom:22px}
+.abtn{display:inline-flex;align-items:center;min-height:50px;padding:0 18px;border-radius:12px;text-decoration:none;font-weight:700}.alt{border:2px solid var(--line);color:var(--ink)}
+#attesa{flex:1;background:var(--blue);color:#fff;padding-block:clamp(28px,9vh,90px)}#attesa .wrap{max-width:496px;display:grid;gap:18px}#attesa h2{font-size:36px}
+</style>
+<section id="icona" class="wrap" hidden style="flex:1;padding-block:8px 40px"><h2>Metti l’icona sul telefono</h2><p>Si fa una volta sola. Poi l’app si apre già con il tuo nome.</p>
+<div id="gi"><h3>iPhone, con Safari</h3><ol><li>Tocca <b>Condividi</b>, il quadrato con la freccia verso l’alto. Se non lo vedi, tocca prima i tre puntini.</li><li>Scorri l’elenco e tocca <b>Aggiungi alla schermata Home</b>.</li><li>Il nome e l’icona sono già pronti: tocca <b>Aggiungi</b>.</li></ol></div>
+<div id="ga"><h3>Android, con Chrome</h3><button class="solid" id="ginst" hidden style="margin-bottom:16px">Installa l’app</button><ol id="gman"><li>Tocca i <b>tre puntini</b> in alto a destra.</li><li>Tocca <b>Aggiungi a schermata Home</b>.</li><li>Conferma con <b>Installa</b> o <b>Aggiungi</b>.</li></ol></div>
+<p class="no">Non trovi la voce? Forse l’app si è aperta dentro WhatsApp, Claude o la posta. Copia il link dell’invito, incollalo in Safari o Chrome e scegli “Sono già registrato”.</p>
+<button class="solid" id="gok">Vai ai menu</button></section>
+<section id="attesa" hidden><div class="wrap"><h2>In attesa di conferma</h2><p><b id="wn"></b>, la tua richiesta è arrivata all’amministratore. Appena ti accetta entri da solo: puoi anche chiudere e riaprire più tardi.</p><div class="row"><button class="solid" id="wchk">Controlla ora</button><button class="ghost" id="wesci">Esci</button></div></div></section>
+<section id="prof" class="wrap" hidden style="flex:1;padding-block:8px 40px">
+  <button id="pback" style="font-weight:500;padding:0 10px 0 0">‹ Tutti i menu</button>
+  <h2 id="pn" style="font-size:36px;margin:8px 0 14px;overflow-wrap:anywhere"></h2>
+  <button class="lnk" id="gopen" style="margin-bottom:12px">Come mettere l’icona sul telefono</button>
+  <div id="ppl" hidden><h3>Invita qualcuno</h3><p style="margin-bottom:12px">Scegli tu il destinatario. Poi dovrai accettare la sua richiesta qui sotto.</p><div class="row"><a class="solid abtn" id="iw" target="_blank" rel="noopener">WhatsApp</a><a class="abtn alt" id="im" target="_blank" rel="noopener">Email</a><button class="abtn alt" id="ic">Copia invito</button></div><h3>Richieste di accesso</h3><ul id="pw"></ul><h3>Chi può entrare</h3><ul id="pa"></ul></div>
+  <button class="solid" id="esci">Esci da questo telefono</button>
+</section>
+<div id="toast" role="status" hidden><span></span><button>Annulla</button></div>
+
+<script>
+{
+const $=i=>document.getElementById(i), show=(i,on)=>{$(i).hidden=!on};
+const el=(t,c,x)=>{const e=document.createElement(t);if(c)e.className=c;if(x!=null)e.textContent=x;return e};
+const L={
+  spesa:{t:'La mia spesa',ph:'Cosa manca? Es. latte',one:'prodotto da comprare',many:'prodotti da comprare',none:'Niente da comprare',done:'Già comprati',empty:'La lista è vuota. Scrivi qui sopra il primo prodotto da acquistare.'},
+  manutenzioni:{t:'Manutenzioni',ph:'Cosa c’è da sistemare?',one:'lavoro da fare',many:'lavori da fare',none:'Nessun lavoro da fare',done:'Lavori fatti',empty:'Nessuna manutenzione in elenco. Scrivi qui sopra la prima.'}};
+const COL=['#c5301c','#17508f','#2f7a35','#8a3a9c','#b0561a','#0f7478'];
+const rows={spesa:new Map,manutenzioni:new Map};
+let S=null,W='',key='',view='home',mode='registra',undo=null,tt=0,shown='',wait=0,chain=Promise.resolve(),busy=false,pinned=false;
+
+$('cols').innerHTML=COL.map((c,i)=>'<label style="background:'+c+'"><input type="radio" name="col" id="col'+i+'" value="'+c+'" aria-label="Colore '+(i+1)+'"'+(i?'':' checked')+'></label>').join('');
+const saveKey=k=>{key=k;try{k?localStorage.setItem('fca-chiave',k):localStorage.removeItem('fca-chiave')}catch{}};
+// text/plain evita il controllo preliminare CORS, che Apps Script non gestisce.
+const call=async(a,d)=>{const r=await fetch(API,{method:'POST',credentials:'omit',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify({a,d:{...d,chiave:key}}),signal:AbortSignal.timeout?AbortSignal.timeout(40000):undefined});if(!r.ok)throw Error(r.status);return r.json()};
+const face=m=>{const f=el('span','face',((m&&m.nome.trim()[0])||'?').toUpperCase());f.style.background=m&&COL.includes(m.colore)?m.colore:'#6d574d';return f};
+const when=ms=>{if(!ms)return'';const d=new Date(ms),n=new Date(),y=new Date(n);y.setDate(n.getDate()-1);const s=d.toDateString();return', '+(s===n.toDateString()?'oggi':s===y.toDateString()?'ieri':d.toLocaleDateString('it-IT',{day:'numeric',month:'long'}))};
+const msg=t=>{$('msg').firstElementChild.textContent=t||'';show('msg',!!t)};
+const API='https://script.google.com/macros/s/AKfycbzVvkU0RgAmElKsnAavruL2RHn7LqIxkv7v1PaySfr7bnuV9XThPinKM8ScnKTFk2NNbg/exec', LINK=location.origin+location.pathname;
+const INVITO='Ti invito nella nostra app Famiglia Cella Albricci. Aprila da qui e registrati con il tuo nome: appena confermo, entri.\n\n'+LINK+'\n\nSu iPhone aprila con Safari, su Android con Chrome: dopo l’accesso ti spiega come mettere l’icona.';
+$('iw').href='https://wa.me/?text='+encodeURIComponent(INVITO);
+$('im').href='mailto:?subject='+encodeURIComponent('Invito: Famiglia Cella Albricci')+'&body='+encodeURIComponent(INVITO);
+$('ic').onclick=async()=>{
+  let ok=false;try{await navigator.clipboard.writeText(INVITO);ok=true}catch{
+    const t=el('textarea');t.value=INVITO;t.style.cssText='position:fixed;top:0;opacity:0';document.body.append(t);t.select();try{ok=document.execCommand('copy')}catch{}t.remove()}
+  $('ic').textContent=ok?'Invito copiato':'Copia non riuscita';setTimeout(()=>{$('ic').textContent='Copia invito'},2500)};
+const IOS=/iphone|ipad|ipod/i.test(navigator.userAgent),AND=/android/i.test(navigator.userAgent);
+const seen=v=>{try{if(v)localStorage.setItem('fca-icona','1');return localStorage.getItem('fca-icona')}catch{return v||null}};
+const STAND=navigator.standalone===true||matchMedia('(display-mode: standalone)').matches;
+let told=false,inst=null;
+addEventListener('beforeinstallprompt',e=>{e.preventDefault();inst=e;show('ginst',true);show('gman',false)});
+addEventListener('appinstalled',()=>{seen(1);if(view==='icona')go('home')});
+$('ginst').onclick=async()=>{if(!inst)return;inst.prompt();await inst.userChoice.catch(()=>{});inst=null;show('ginst',false);show('gman',true)};
+const guide=()=>{if((IOS||AND)&&!told&&!seen()&&!STAND){told=true;view='icona'}};
+show('gi',!AND);show('ga',!IOS);
+const NET='Collegamento assente. Controlla la connessione e riprova.';
+const toast=(t,u)=>{clearTimeout(tt);undo=u;$('toast').firstElementChild.textContent=t;show('toast',true);tt=setTimeout(()=>show('toast',false),7000)};
+$('toast').lastElementChild.onclick=()=>{show('toast',false);const u=undo;undo=null;if(u)u()};
+
+function take(r){
+  if(r.fuori){saveKey('');S=null;W='';mode='entra';if(r.errore)msg(r.errore);render();return}
+  if(r.errore){msg(r.errore);return}
+  if(r.attesa){S=null;W=r.io;msg('');render();return}
+  if(W)view='home';W='';if(!S)guide();S=r;msg('');render();
+}
+// Mostra subito la modifica, poi la salva nel foglio; se non riesce rilegge i dati veri.
+function send(a,d,local){
+  local();render();wait++;
+  chain=chain.then(async()=>{
+    let r=null,err='';
+    try{r=await call(a,d);if(r.errore)err=r.errore}catch{err='Modifica non salvata. '+NET}
+    wait--;
+    if(err&&!(r&&r.fuori)){try{const q=await call('leggi',{});if(!wait&&!q.errore)take(q)}catch{}msg(err)}
+    else if(!wait||r.fuori)take(r);
+  });
+}
+async function poll(){
+  if(!key||!(S||W)||wait||busy||document.hidden)return;
+  busy=true;const k=key;
+  try{const r=await call('leggi',{});if(!wait&&k===key)take(r)}catch{msg('Dati forse non aggiornati. '+NET)}
+  busy=false;
+}
+setInterval(poll,15000);
+document.addEventListener('visibilitychange',poll);
+
+const items=k=>S.liste[k].slice().sort((a,b)=>b.at-a.at);
+const find=(k,id)=>S.liste[k].find(x=>x.id===id);
+const drop=(k,ids)=>{S.liste[k]=S.liste[k].filter(x=>!ids.includes(x.id))};
+const put=(k,voci)=>send('aggiungi',{lista:k,voci},()=>{S.liste[k]=S.liste[k].concat(voci)});
+const nid=()=>'v'+Date.now().toString(36)+Math.random().toString(36).slice(2,10)+'0000';
+
+function render(){
+  show('wait',false);
+  const gate=!S&&!W,v=W?'attesa':gate?'join':view;
+  show('join',gate);show('home',v==='home');show('list',!!L[v]);show('prof',v==='prof');show('attesa',v==='attesa');show('icona',v==='icona');show('top',!L[v]);
+  $('me').hidden=!S||v==='prof'||v==='icona';
+  if(gate){
+    const r=mode==='registra';
+    $('joint').textContent=r?'Registrati':'Accedi';$('joinb').textContent=r?'Registrati':'Entra';$('swap').textContent=r?'Sono già registrato':'Devo registrarmi';
+    show('joinp',r);show('colw',r);$('password').autocomplete=r?'new-password':'current-password';$('password').minLength=r?8:1;show('pwh',r);
+  }else if(W)$('wn').textContent=W;
+  else{
+    const mine=S.membri.find(m=>m.nome===S.io);
+    $('me').replaceChildren(el('span','',S.io),face(mine));
+    if(v==='home'){
+      const n=S.attese.length;show('req',n>0);$('req').textContent=n===1?S.attese[0].nome+' chiede di entrare. Rispondi':n+' persone chiedono di entrare. Rispondi';
+      for(const b of document.querySelectorAll('.menu')){const k=b.dataset.go,o=items(k).filter(x=>!x.done);
+        b.querySelector('.n').textContent=!o.length?L[k].none:o.length+' '+(o.length===1?L[k].one:L[k].many);
+        b.querySelector('.pre').textContent=o.slice(0,4).map(x=>x.text).join(', ')}
+      $('fam').replaceChildren(...S.membri.map(m=>{const s=el('span');s.append(face(m),el('span','',m.nome));return s}));
+    }
+    if(v==='prof'){$('pn').textContent=S.io;people()}
+    if(L[v])drawList(v);
+  }
+  // Su iPhone l'icona conserva l'indirizzo della pagina: solo durante la guida ci metto la chiave, così l'app si apre già dentro.
+  if(IOS&&!STAND){const h=v==='icona'&&key?'#'+key:'';if(location.hash!==h)history.replaceState(history.state,'',location.pathname+h)}
+  if(shown!==v){shown=v;scrollTo(0,0)}
+}
+function people(){
+  show('ppl',S.capo);if(!S.capo)return;
+  const line=(m,wait)=>{
+    const li=el('li'),n=el('span','pnm',m.nome),no=el('button','lnk',wait?'Rifiuta':'Rimuovi');li.append(face(m),n);
+    if(m.capo){li.append(el('span','tag','Amministratore'));return li}
+    if(wait){const si=el('button','solid','Accetta');si.setAttribute('aria-label','Accetta '+m.nome);si.onclick=()=>send('accetta',{nome:m.nome},()=>{S.attese=S.attese.filter(x=>x.nome!==m.nome);S.membri=S.membri.concat(m)});li.append(si)}
+    no.setAttribute('aria-label',no.textContent+' '+m.nome);
+    no.onclick=()=>{if(armed!==m.nome){armed=m.nome;people();return}armed='';send('togli',{nome:m.nome},()=>{S.attese=S.attese.filter(x=>x.nome!==m.nome);S.membri=S.membri.filter(x=>x.nome!==m.nome)})};
+    if(armed===m.nome)no.textContent=wait?'Confermi il rifiuto?':'Confermi?';
+    li.append(no);return li};
+  $('pw').replaceChildren(...(S.attese.length?S.attese.map(m=>line(m,true)):[el('li','','Nessuna richiesta in attesa.')]));
+  $('pa').replaceChildren(...S.membri.map(m=>line(m,false)));
+}
+let armed='';
+function row(k,id){
+  const li=el('li'),tick=el('button','tick'),txt=el('button','txt'),b=el('b'),s=el('small'),del=el('button','del','×');
+  tick.append(el('i'));txt.append(b,s);li.append(tick,txt,del);let d={};
+  tick.onclick=()=>{const on=!d.done;send('spunta',{lista:k,id,done:on},()=>{const x=find(k,id);if(x)Object.assign(x,{done:on,doneBy:on?S.io:'',doneAt:on?Date.now():0})})};
+  del.onclick=()=>{const old={...d};send('svuota',{lista:k,ids:[id]},()=>drop(k,[id]));toast('“'+old.text+'” eliminato',()=>put(k,[old]))};
+  txt.onclick=()=>{
+    const f=el('form','ed'),i=el('input','field'),ok=el('button','solid','Salva');i.value=d.text;i.maxLength=200;i.setAttribute('aria-label','Modifica voce');f.append(i,ok);
+    const end=()=>{if(f.isConnected)f.replaceWith(txt);del.hidden=false};
+    f.onsubmit=e=>{e.preventDefault();const v=i.value.trim();end();if(v&&v!==d.text)send('correggi',{lista:k,id,text:v},()=>{const x=find(k,id);if(x)x.text=v})};
+    i.onkeydown=e=>{if(e.key==='Escape')end()};
+    txt.replaceWith(f);del.hidden=true;i.focus();
+  };
+  return{li,upd(n){d=n;li.className=d.done?'done':'';b.textContent=d.text;s.textContent=d.done?'Spuntato'+(d.doneBy?' da '+d.doneBy:'')+when(d.doneAt):(d.by||'Dal foglio')+when(d.at);
+    tick.setAttribute('aria-label',(d.done?'Rimetti in lista: ':'Segna come fatto: ')+d.text);txt.title='Tocca per modificare';del.setAttribute('aria-label','Elimina '+d.text)}};
+}
+let drawn='';
+function drawList(k){
+  const c=L[k];
+  if(drawn!==k){drawn=k;$('list').className=k;$('lt').textContent=c.t;$('nuovo').placeholder=c.ph;$('nuovo').setAttribute('aria-label',c.ph);$('empty').textContent=c.empty;$('open').replaceChildren();$('closed').replaceChildren()}
+  const all=items(k),R=rows[k],ids=new Set(all.map(x=>x.id));
+  for(const[id,r]of R)if(!ids.has(id)){r.li.remove();R.delete(id)}
+  const lay=(ul,a)=>a.forEach((x,i)=>{let r=R.get(x.id);if(!r)R.set(x.id,r=row(k,x.id));r.upd(x);if(ul.children[i]!==r.li)ul.insertBefore(r.li,ul.children[i]||null)});
+  const o=all.filter(x=>!x.done),f=all.filter(x=>x.done);
+  lay($('open'),o);lay($('closed'),f);
+  show('empty',!all.length);show('dh',f.length>0);$('dh').firstElementChild.textContent=c.done+' ('+f.length+')';
+}
+const go=v=>{view=v;history.pushState({v},'');render()};
+addEventListener('popstate',e=>{view=(e.state&&e.state.v)||'home';render()});
+document.querySelectorAll('.menu').forEach(b=>b.onclick=()=>go(b.dataset.go));
+$('back').onclick=$('pback').onclick=()=>go('home');
+$('me').onclick=$('req').onclick=()=>{armed='';go('prof')};
+$('gok').onclick=()=>{seen(1);go('home')};$('gopen').onclick=()=>go('icona');
+$('wesci').onclick=()=>$('esci').click();$('wchk').onclick=poll;
+$('swap').onclick=()=>{mode=mode==='registra'?'entra':'registra';msg('');render()};
+$('joinf').onsubmit=async e=>{
+  e.preventDefault();$('joinb').disabled=true;$('joinb').textContent='Un momento…';msg('');
+  let r;try{r=await call(mode,{nome:$('nome').value,password:$('password').value,colore:document.querySelector('[name=col]:checked').value})}catch{r={errore:NET}}
+  $('joinb').disabled=false;
+  if(r.chiave){view='home';saveKey(r.chiave);$('password').value='';delete r.chiave}
+  take(r);if(!S&&!W)render();
+};
+$('add').onsubmit=e=>{
+  e.preventDefault();const i=$('nuovo'),text=i.value.trim().replace(/\s+/g,' ');if(!text)return;i.value='';
+  put(view,[{id:nid(),text,done:false,by:S.io,at:Date.now(),doneBy:'',doneAt:0}]);i.focus();
+};
+$('clear').onclick=()=>{
+  const k=view,f=items(k).filter(x=>x.done).map(x=>({...x})),ids=f.map(x=>x.id);
+  send('svuota',{lista:k,ids},()=>drop(k,ids));toast(f.length===1?'1 voce eliminata':f.length+' voci eliminate',()=>put(k,f));
+};
+$('esci').onclick=async()=>{$('esci').disabled=true;try{take(await call('esci',{}))}catch{msg(NET)}$('esci').disabled=false};
+async function start(h){
+  try{key=localStorage.getItem('fca-chiave')||''}catch{}
+  if(!key&&/^[0-9a-f]{64}$/.test(h||''))key=h;
+  if(!key){render();return}
+  try{const r=await call('leggi',{});if(!r.errore)saveKey(key);take(r);if(!S&&!W&&!r.fuori)show('wait',false)}
+  catch{msg(NET+' Poi riapri l’app.');show('wait',false)}
+}
+start(location.hash.slice(1));
+if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js').catch(()=>{});
+}
+</script>
+</body>
+</html>
