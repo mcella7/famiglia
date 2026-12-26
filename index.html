@@ -2,6 +2,7 @@
 <html lang="it">
 <head>
 <meta charset="utf-8">
+<meta name="versione" content="7098ed3d5696">
 <title>Famiglia Cella Albricci</title>
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="robots" content="noindex,nofollow">
@@ -9,10 +10,10 @@
 <meta name="theme-color" content="#c5301c">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="Famiglia">
-<link rel="apple-touch-icon" href="icona-180.png">
+<link rel="apple-touch-icon" sizes="180x180" href="icona-180.png">
 <link rel="icon" type="image/png" href="icona-192.png">
 <script>if(!/iphone|ipad|ipod/i.test(navigator.userAgent)){const l=document.createElement('link');l.rel='manifest';l.href='manifest.webmanifest';document.head.append(l)}</script>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Rubik:wght@400;500;700&display=swap">
+<link rel="preconnect" href="https://script.google.com"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Rubik:wght@400;500;700&display=swap" media="print" onload="this.media='all'">
 <style>
 :root{color-scheme:light dark;--bg:light-dark(#fff,#1b1512);--ink:light-dark(#2a1a14,#f8ece4);--soft:light-dark(#6d574d,#c4aea2);--line:light-dark(#eaddd5,#40332c);--red:light-dark(#c5301c,#a92a19);--blue:light-dark(#17508f,#154578);--sun:#ffcb3d}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
@@ -141,8 +142,8 @@ p{margin:0}
 .abtn{display:inline-flex;align-items:center;min-height:50px;padding:0 18px;border-radius:12px;text-decoration:none;font-weight:700}.alt{border:2px solid var(--line);color:var(--ink)}
 #attesa{flex:1;background:var(--blue);color:#fff;padding-block:clamp(28px,9vh,90px)}#attesa .wrap{max-width:496px;display:grid;gap:18px}#attesa h2{font-size:36px}
 </style>
-<section id="icona" class="wrap" hidden style="flex:1;padding-block:8px 40px"><h2>Metti l’icona sul telefono</h2><p>Si fa una volta sola. Poi l’app si apre già con il tuo nome.</p>
-<div id="gi"><h3>iPhone, con Safari</h3><ol><li>Tocca <b>Condividi</b>, il quadrato con la freccia verso l’alto. Se non lo vedi, tocca prima i tre puntini.</li><li>Scorri l’elenco e tocca <b>Aggiungi alla schermata Home</b>.</li><li>Il nome e l’icona sono già pronti: tocca <b>Aggiungi</b>.</li></ol></div>
+<section id="icona" class="wrap" hidden style="flex:1;padding-block:8px 40px"><h2>Metti l’icona sul telefono</h2><div style="display:flex;gap:16px;align-items:center"><img src="icona-180.png" width="76" height="76" alt="" style="border-radius:17px;flex:none"><p>Questa è l’icona che vedrai. Si aggiunge una volta sola.</p></div><p id="gwarn" class="no" hidden style="margin:16px 0 0"><b>Non sei in Safari.</b> Apri Safari e scrivi mcella7.github.io/famiglia, poi scegli “Sono già registrato”.</p>
+<div id="gi"><h3>iPhone, con Safari</h3><ol><li>Tocca <b>Condividi</b>, il quadrato con la freccia verso l’alto. Se non lo vedi, tocca prima i tre puntini.</li><li>Scorri l’elenco e tocca <b>Aggiungi alla schermata Home</b>.</li><li>Controlla che si veda l’icona qui sopra e che <b>Apri come app web</b>, se c’è, sia attivo. Poi tocca <b>Aggiungi</b>.</li></ol></div>
 <div id="ga"><h3>Android, con Chrome</h3><button class="solid" id="ginst" hidden style="margin-bottom:16px">Installa l’app</button><ol id="gman"><li>Tocca i <b>tre puntini</b> in alto a destra.</li><li>Tocca <b>Aggiungi a schermata Home</b>.</li><li>Conferma con <b>Installa</b> o <b>Aggiungi</b>.</li></ol></div>
 <p class="no">Non trovi la voce? Forse l’app si è aperta dentro WhatsApp, Claude o la posta. Copia il link dell’invito, incollalo in Safari o Chrome e scegli “Sono già registrato”.</p>
 <button class="solid" id="gok">Vai ai menu</button></section>
@@ -168,7 +169,8 @@ const rows={spesa:new Map,manutenzioni:new Map};
 let S=null,W='',key='',view='home',mode='registra',undo=null,tt=0,shown='',wait=0,chain=Promise.resolve(),busy=false,pinned=false;
 
 $('cols').innerHTML=COL.map((c,i)=>'<label style="background:'+c+'"><input type="radio" name="col" id="col'+i+'" value="'+c+'" aria-label="Colore '+(i+1)+'"'+(i?'':' checked')+'></label>').join('');
-const saveKey=k=>{key=k;try{k?localStorage.setItem('fca-chiave',k):localStorage.removeItem('fca-chiave')}catch{}};
+const cache=v=>{try{if(v===null)localStorage.removeItem('fca-dati');else if(v)localStorage.setItem('fca-dati',JSON.stringify(v));else return JSON.parse(localStorage.getItem('fca-dati')||'null')}catch{}return null};
+const saveKey=k=>{key=k;if(!k)cache(null);try{k?localStorage.setItem('fca-chiave',k):localStorage.removeItem('fca-chiave')}catch{}};
 // text/plain evita il controllo preliminare CORS, che Apps Script non gestisce.
 const call=async(a,d)=>{const r=await fetch(API,{method:'POST',credentials:'omit',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify({a,d:{...d,chiave:key}}),signal:AbortSignal.timeout?AbortSignal.timeout(40000):undefined});if(!r.ok)throw Error(r.status);return r.json()};
 const face=m=>{const f=el('span','face',((m&&m.nome.trim()[0])||'?').toUpperCase());f.style.background=m&&COL.includes(m.colore)?m.colore:'#6d574d';return f};
@@ -190,7 +192,7 @@ addEventListener('beforeinstallprompt',e=>{e.preventDefault();inst=e;show('ginst
 addEventListener('appinstalled',()=>{seen(1);if(view==='icona')go('home')});
 $('ginst').onclick=async()=>{if(!inst)return;inst.prompt();await inst.userChoice.catch(()=>{});inst=null;show('ginst',false);show('gman',true)};
 const guide=()=>{if((IOS||AND)&&!told&&!seen()&&!STAND){told=true;view='icona'}};
-show('gi',!AND);show('ga',!IOS);
+show('gi',!AND);show('gwarn',IOS&&(/CriOS|FxiOS|EdgiOS|GSA|WhatsApp|FBAN|FBAV|Instagram/.test(navigator.userAgent)||!/Safari/.test(navigator.userAgent)));show('ga',!IOS);
 const NET='Collegamento assente. Controlla la connessione e riprova.';
 const toast=(t,u)=>{clearTimeout(tt);undo=u;$('toast').firstElementChild.textContent=t;show('toast',true);tt=setTimeout(()=>show('toast',false),7000)};
 $('toast').lastElementChild.onclick=()=>{show('toast',false);const u=undo;undo=null;if(u)u()};
@@ -198,8 +200,8 @@ $('toast').lastElementChild.onclick=()=>{show('toast',false);const u=undo;undo=n
 function take(r){
   if(r.fuori){saveKey('');S=null;W='';mode='entra';if(r.errore)msg(r.errore);render();return}
   if(r.errore){msg(r.errore);return}
-  if(r.attesa){S=null;W=r.io;msg('');render();return}
-  if(W)view='home';W='';if(!S)guide();S=r;msg('');render();
+  if(r.attesa){cache(null);S=null;W=r.io;msg('');render();return}
+  if(W)view='home';W='';if(!S)guide();S=r;cache(r);msg('');render();
 }
 // Mostra subito la modifica, poi la salva nel foglio; se non riesce rilegge i dati veri.
 function send(a,d,local){
@@ -322,11 +324,20 @@ async function start(h){
   try{key=localStorage.getItem('fca-chiave')||''}catch{}
   if(!key&&/^[0-9a-f]{64}$/.test(h||''))key=h;
   if(!key){render();return}
-  try{const r=await call('leggi',{});if(!r.errore)saveKey(key);take(r);if(!S&&!W&&!r.fuori)show('wait',false)}
-  catch{msg(NET+' Poi riapri l’app.');show('wait',false)}
+  const old=cache();if(old&&old.io&&old.liste&&old.liste.spesa&&old.liste.manutenzioni&&old.membri&&old.attese){S=old;render()}
+  try{const r=await call('leggi',{});if(!r.errore)saveKey(key);if(!wait)take(r);if(!S&&!W&&!r.fuori)show('wait',false)}
+  catch{msg(S?'Vedi l’ultima copia salvata sul telefono. '+NET:NET+' Poi riapri l’app.');show('wait',false)}
 }
 start(location.hash.slice(1));
-if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js').catch(()=>{});
+if('serviceWorker' in navigator){
+  // Quando esce una versione nuova la pagina si ricarica da sola, ma mai mentre qualcuno sta scrivendo.
+  let nuova=false,visto=0;const libera=()=>!document.querySelector('.ed')&&!['nome','password','nuovo'].some(i=>$(i).value)&&!wait;
+  const controlla=async()=>{visto=Date.now();try{const t=await(await fetch('./?controlla')).text(),v=(t.match(/name="versione" content="(\w+)"/)||[])[1];nuova=!!v&&v!==document.querySelector('[name=versione]').content&&sessionStorage.getItem('fca-ver')!==v;if(nuova)sessionStorage.setItem('fca-ver',v)}catch{}};
+  setInterval(()=>{if(nuova&&libera()){nuova=false;location.reload()}},1500);
+  document.addEventListener('visibilitychange',()=>{if(!document.hidden&&Date.now()-visto>60000)controlla()});
+  navigator.serviceWorker.ready.then(controlla);
+  navigator.serviceWorker.register('sw.js').catch(()=>{});
+}
 }
 </script>
 </body>
